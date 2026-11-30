@@ -31,5 +31,6 @@
       DATA_DIRECTORY: /backups
       PASSWORD_FILE: /data/rest-server.htpasswd
       OPTIONS: "{{ restic_rest_server_options | join(' ') }}"
+    healthcheck: "{{ restic_rest_server_healthcheck if restic_rest_server_healthcheck_supported else omit }}"
     state: started
   register: deploy_rest_server

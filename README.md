@@ -30,6 +30,8 @@ Install the role: `ansible-galaxy role install tigattack.restic_rest_server`
 
 Rest Server Docker image version. Can be `latest` or any other valid image tag (e.g. `0.13.0`).
 
+The role configures a Docker healthcheck against the unauthenticated `/healthz` endpoint for `latest` and release tags `0.15.0` and newer.
+
 ### `restic_rest_server_container_name`
 
 | Type   | Default       |

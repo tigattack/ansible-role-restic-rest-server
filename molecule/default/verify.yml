@@ -35,6 +35,14 @@
         ansible_system: "{{ ansible_facts.system }}"
 
   tasks:
+    - name: Verify Docker reports rest server healthy
+      community.docker.docker_container_info:
+        name: "{{ restic_rest_server_container_name }}"
+      register: restic_rest_server_info
+      until: (restic_rest_server_info.container.State.Health.Status | default('missing')) == 'healthy'
+      retries: 12
+      delay: 5
+
     - name: Verify rest server responds
       ansible.builtin.uri:
         url: http://localhost:{{ restic_rest_server_port }}/config
